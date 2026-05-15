@@ -129,13 +129,17 @@ body {
 
 .hero-vector-right {
   position: absolute;
-  top: -20px;
-  right: -40px;
+  top: 0;
+  right: 0;
   z-index: 1;
-  opacity: 0.2;
+  opacity: 0.35;
   pointer-events: none;
-  width: 380px;
-  max-width: 40%;
+  width: 420px;
+  max-width: 45%;
+  height: auto;
+  object-fit: contain;
+  object-position: top right;
+  mix-blend-mode: screen;
 }
 
 /* ─── Breadcrumb ─── */
@@ -628,6 +632,40 @@ body {
 .btn-download:hover {
   background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Hero background wrapper (product + trusted) ─── */
+.hero-bg-wrapper {
+  position: relative;
+  background-color: #f9f9fb;
+  overflow: hidden;
+}
+
+.hero-bg-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("blury-bg.png");
+  background-size: 115%;
+  background-position: left top;
+  background-repeat: repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-bg-wrapper > .hero-vector-right {
+  z-index: 1;
+}
+
+.hero-bg-wrapper > .container,
+.hero-bg-wrapper > .trusted-section {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-container {
+  position: relative;
 }
 
 /* ─── Content background wrapper (features → CTA) ─── */
@@ -1626,6 +1664,7 @@ body {
   margin: 0 auto;
   border: 1px solid var(--border-color);
   border-radius: 12px;
+  background-color: white;
   overflow: hidden;
 }
 
